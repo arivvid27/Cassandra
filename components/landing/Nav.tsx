@@ -25,7 +25,7 @@ export function Nav() {
   return (
     <header className="nav-wrap" data-scrolled={scrolled}>
       <nav className="mx-auto flex max-w-[1280px] items-center justify-between gap-6 px-5 py-4 sm:px-8">
-        <Link href="#top" className="flex items-baseline gap-3 font-mono text-[13px]" aria-label="CASSANDRA home">
+        <Link href="/" className="flex items-baseline gap-3 font-mono text-[13px]" aria-label="CASSANDRA home">
           <span className="font-medium tracking-[0.18em] text-[color:var(--color-ink)]">
             CASSANDRA
           </span>
