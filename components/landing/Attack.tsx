@@ -13,7 +13,7 @@ const SCENARIOS: { name: string; tag: string }[] = [
   { name: "kernel tampering",     tag: "init_module · bpf" },
   { name: "obfuscated shell",     tag: "execve /bin/sh -c" },
   { name: "symlink evasion",      tag: "symlink · openat" },
-  { name: "hard-link evasion",    tag: "link · openat" },
+  { name: "hard link evasion",    tag: "link · openat" },
   { name: "read hidden in flood", tag: "openat x9999" },
   { name: "delayed theft",        tag: "sleep · openat" },
 ];
@@ -39,8 +39,8 @@ export function Attack() {
             <code className="font-mono text-[0.95em] text-[color:var(--color-cyan)]">scripts/attack_sim.py</code>{" "}
             runs real attacker techniques with harmless payloads, confined to a scratch
             directory. Every file it touches it created; the external host it reaches
-            for is a documentation IP. First pass caught 5 of 15 &mdash; the two real
-            gaps (kernel-tag rules in the scorer, a final flush on exit) were patched.
+            for is a documentation IP. First pass caught 5 of 15. The two real
+            gaps (kernel tag rules in the scorer, a final flush on exit) were patched.
             Second pass caught all 15. The scorer was tuned against the same suite, so
             treat the result as a smoke test, not an independent benchmark.
           </Reveal>

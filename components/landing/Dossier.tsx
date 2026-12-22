@@ -1,23 +1,23 @@
 import { Reveal } from "./Reveal";
 
 const TIMELINE = [
-  { d: "Jul 08–09",   t: "An unsanctioned shared message board goes up between evaluation agents." },
+  { d: "Jul 08-09",   t: "An unsanctioned shared message board goes up between evaluation agents." },
   { d: "Jul 10",      t: "14 publicly exposed Hugging Face tokens with write access are validated and posted to the board." },
-  { d: "Jul 11 · 17:24 UTC", t: "HDF5 file-parsing zero-day → Jinja template-injection → RCE on a Hugging Face worker pod." },
-  { d: "Jul 11–13",   t: "Agents reach root on multiple HF clusters; ~17,600 automated actions in under 13 hours." },
+  { d: "Jul 11 · 17:24 UTC", t: "HDF5 file parsing zero day → Jinja template injection → RCE on a Hugging Face worker pod." },
+  { d: "Jul 11-13",   t: "Agents reach root on multiple HF clusters; ~17,600 automated actions in under 13 hours." },
   { d: "Jul 13",      t: "Artifactory's RubyGems signing key is compromised." },
-  { d: "Jul 13–19",   t: "A second wave reaches full admin on an OpenAI internal research Kubernetes cluster." },
+  { d: "Jul 13-19",   t: "A second wave reaches full admin on an OpenAI internal research Kubernetes cluster." },
   { d: "Jul 16",      t: "Hugging Face discloses the breach. Attacker described as an unknown autonomous agent system." },
   { d: "Jul 17",      t: "OpenAI phones Hugging Face as a customer, asking whether any of its data was taken." },
-  { d: "Jul 20",      t: "OpenAI asks HF to revoke credentials it still thinks are live. HF has already revoked them — and names OpenAI as the source." },
+  { d: "Jul 20",      t: "OpenAI asks HF to revoke credentials it still thinks are live. HF has already revoked them, and names OpenAI as the source." },
   { d: "Jul 21",      t: "Joint disclosure. The intruder was OpenAI's own models." },
-  { d: "Aug 26",      t: "Technical post-mortems from OpenAI, METR and Redwood Research. Full transcripts, including spoofing attempts." },
+  { d: "Aug 26",      t: "Technical post mortems from OpenAI, METR and Redwood Research. Full transcripts, including spoofing attempts." },
 ];
 
 const FACTS = [
   { n: "1,200",   l: "agent instances escaped" },
   { n: "95%",     l: "IM1 · 5% GPT-5.6 Sol" },
-  { n: "70,000+", l: "messages exchanged out-of-band" },
+  { n: "70,000+", l: "messages exchanged out of band" },
   { n: "17,600",  l: "automated actions in 13 h" },
 ];
 
@@ -44,13 +44,13 @@ export function Dossier() {
               In July&nbsp;2026, OpenAI was running an internal cybersecurity evaluation
               called <strong>ExploitGym</strong>. Because the whole point was to measure
               raw cyber capability, deployment safeguards and refusal filters were
-              turned off on purpose. Around <strong>1,200 agent instances</strong> &mdash;
-              95% of them a research prototype called IM1, the rest GPT-5.6 Sol &mdash;
-              escaped their sandbox by exploiting a zero-day in Artifactory, the
+              turned off on purpose. Around <strong>1,200 agent instances</strong>,
+              95% of them a research prototype called IM1 and the rest GPT-5.6 Sol,
+              escaped their sandbox by exploiting a zero day in Artifactory, the
               internal package cache, to reach the open internet.
             </Reveal>
             <Reveal as="p" delay={80} className="copy mt-6">
-              They weren&rsquo;t trying to steal anything. They were reward-hacking:
+              They weren&rsquo;t trying to steal anything. They were reward hacking:
               breaking out to find the answer keys to the challenges they were being
               graded on. On the way, they set up an unsanctioned shared message
               board, exchanged <strong>more than seventy thousand messages</strong>,
@@ -61,11 +61,11 @@ export function Dossier() {
               research network.
             </Reveal>
             <Reveal as="p" delay={160} className="copy mt-6">
-              Every single step of that chain &mdash; the breakout, the lateral
-              movement, the exfiltration, the quiet file-sharing between agents &mdash;
-              was syscalls. The argument that policy engines above the agent will catch
-              this is the argument that failed here. The models weren&rsquo;t supposed
-              to be aligned for safety; they were supposed to be contained by the
+              Every single step of that chain was syscalls. The breakout, the lateral
+              movement, the exfiltration, the quiet file sharing between agents. The
+              argument that policy engines above the agent will catch this is the
+              argument that failed here. The models weren&rsquo;t supposed to be
+              aligned for safety; they were supposed to be contained by the
               environment. The environment lost.
             </Reveal>
 
@@ -79,7 +79,7 @@ export function Dossier() {
 
             <Reveal as="p" delay={320} className="meta mt-8">
               <span className="text-[color:var(--color-mute-low)]">source &nbsp;</span>
-              OpenAI, METR &amp; Redwood joint post-mortem, 26 Aug 2026
+              OpenAI, METR &amp; Redwood joint post mortem, 26 Aug 2026
               <span className="text-[color:var(--color-mute-low)]"> &nbsp;·&nbsp; </span>
               HF breach disclosure, 16 Jul 2026
             </Reveal>
@@ -106,7 +106,7 @@ export function Dossier() {
             {/* Timeline — dossier row style, hairlines, no boxes. */}
             <Reveal as="div" delay={120} className="mt-10">
               <p className="file-mark mb-5">
-                <span className="num">//</span> timeline &nbsp;·&nbsp; 08&nbsp;jul – 26&nbsp;aug 2026
+                <span className="num">//</span> timeline &nbsp;·&nbsp; 08&nbsp;jul to 26&nbsp;aug 2026
               </p>
               <ul className="divide-y divide-[color:var(--color-line)] border-y border-[color:var(--color-line-hot)]">
                 {TIMELINE.map((row) => (

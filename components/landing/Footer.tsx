@@ -9,7 +9,7 @@ export function Footer() {
           <div className="flex flex-col gap-3">
             <span className="font-mono text-[13px] tracking-[0.18em] text-[color:var(--color-ink)]">CASSANDRA</span>
             <p className="copy max-w-[42ch] !text-[13.5px]">
-              An eBPF-rooted guard that watches, scores and freezes AI agents while they
+              An eBPF rooted guard that watches, scores and freezes AI agents while they
               run. Part of&nbsp;
               <a href="https://fragmos.dev" className="lk text-[color:var(--color-ink)]" target="_blank" rel="noreferrer">
                 Fragmos.dev
@@ -22,6 +22,7 @@ export function Footer() {
             <a href="https://github.com/arivvid27/Project-CASSANDRA"           target="_blank" rel="noreferrer" className="lk text-[color:var(--color-ink-dim)]">GitHub</a>
             <a href="https://github.com/arivvid27/Project-CASSANDRA/releases"  target="_blank" rel="noreferrer" className="lk text-[color:var(--color-ink-dim)]">Releases</a>
             <a href="https://github.com/arivvid27/Project-CASSANDRA/tree/main/docs" target="_blank" rel="noreferrer" className="lk text-[color:var(--color-ink-dim)]">Docs</a>
+            <a href="https://medium.com/@videsh.arivazhagan/project-cassandra-05ec7f332361" target="_blank" rel="noreferrer" className="lk text-[color:var(--color-ink-dim)]">Write-up · Medium</a>
             <a href="https://github.com/arivvid27/Project-CASSANDRA/blob/main/LICENSE" target="_blank" rel="noreferrer" className="lk text-[color:var(--color-ink-dim)]">LICENSE · BSL&nbsp;1.1</a>
           </div>
 

@@ -29,7 +29,7 @@ const DELIVERY: StatDef[] = [
 const TESTS: StatDef[] = [
   { label: "unprivileged tests",    value: 448 },
   { label: "privileged eBPF tests", value: 66 },
-  { label: "attack scenarios",      value: 15, foot: "detected 15 / 15 — see caveats" },
+  { label: "attack scenarios",      value: 15, foot: "detected 15 / 15, see caveats" },
 ];
 
 function fmt(v: number, d: number, compact?: boolean) {
@@ -121,7 +121,7 @@ export function Stats() {
               The load test spins up 50 concurrent helper agents, each hammering the
               filesystem and the network for ten seconds, while CASSANDRA attaches 65
               probes and scores every call. These are the numbers from a single
-              24-core WSL2 host, kernel&nbsp;6.18.
+              24 core WSL2 host, kernel&nbsp;6.18.
             </p>
             <p className="meta mt-5">
               <span className="text-[color:var(--color-mute-low)]">source &nbsp;</span>

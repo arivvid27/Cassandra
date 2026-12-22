@@ -33,7 +33,7 @@ const PATTERNS = [
   },
   {
     n: "06",
-    name: "Ransomware-style rename",
+    name: "Ransomware style rename",
     line: "A hundred files renamed to .enc in a second. Looks like a batch job until you look at the rate.",
     tag: "rename",
   },

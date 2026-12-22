@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# deploy.sh — ship the Cassandra marketing site to Vercel.
+# deploy.sh. Ship the Cassandra marketing site to Vercel.
 #
 # Usage:
 #   ./deploy.sh              # preview deploy (unique vercel.app URL)
@@ -12,7 +12,7 @@
 # and every run after that is non-interactive.
 #
 # Requirements: node + npm (used once to run `npx vercel@latest`). Vercel's CLI
-# is pulled per-run via npx — no global install needed.
+# is pulled per run via npx, no global install needed.
 
 set -euo pipefail
 cd "$(dirname "$0")"

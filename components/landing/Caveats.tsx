@@ -18,18 +18,18 @@ const KNOWN = [
   },
   {
     n: "04",
-    h: "Not a host-wide antivirus",
-    b: "It guards the agents you tell it to and observes the rest. A catch-all --match-cmd would freeze your shells.",
+    h: "Not an antivirus for the whole host",
+    b: "It guards the agents you tell it to and observes the rest. A broad --match-cmd would freeze your shells.",
   },
   {
     n: "05",
     h: "One benign workload tested",
-    b: "No false-positive study yet. Expect occasional trips on unusual-but-legitimate tooling.",
+    b: "No false positive study yet. Expect occasional trips on tooling that is unusual but legitimate.",
   },
   {
     n: "06",
-    h: "Reader is single-threaded",
-    b: "200 flat-out agents on one host overwhelm it. Mitigations are in docs/ebpf.md — dedicated CPUs, per-group helpers, a higher loss threshold.",
+    h: "Reader is single threaded",
+    b: "200 agents going flat out on one host overwhelm it. Mitigations are in docs/ebpf.md: dedicated CPUs, per group helpers, a higher loss threshold.",
   },
 ];
 
@@ -50,7 +50,7 @@ export function Caveats() {
           </Reveal>
           <Reveal as="p" delay={120} className="copy">
             Containment tools die when they overpromise. Here&rsquo;s what v0.2.0
-            doesn&rsquo;t cover yet &mdash; the version after will, or the notes will
+            doesn&rsquo;t cover yet. The version after will, or the notes will
             say why it can&rsquo;t.
           </Reveal>
         </div>

@@ -115,7 +115,7 @@ export function Hero() {
         >
           <div>
             <p className="font-serif text-[clamp(1.4rem,2.6vw,2.1rem)] font-light italic leading-snug tracking-tight text-[color:var(--color-ink)]">
-              Kernel-level containment for rogue&nbsp;AI&nbsp;agents.
+              Kernel level containment for rogue&nbsp;AI&nbsp;agents.
               <span className="caret ml-1" aria-hidden />
             </p>
             <p className="copy mt-6 max-w-[58ch]">
@@ -144,12 +144,21 @@ export function Hero() {
                 Read the source
                 <span aria-hidden>↗</span>
               </a>
+              <a
+                href="https://medium.com/@videsh.arivazhagan/project-cassandra-05ec7f332361"
+                target="_blank"
+                rel="noreferrer"
+                className="btn"
+              >
+                Read the write-up
+                <span aria-hidden>↗</span>
+              </a>
             </div>
           </div>
 
           <div className="term w-full text-left">
             <div className="term-bar">
-              <span>cassandra · guard &nbsp;<span className="dim">— ttyS0</span></span>
+              <span>cassandra · guard &nbsp;<span className="dim">· ttyS0</span></span>
             </div>
             <pre className="term-body">
               <span className="prompt">$</span> sudo cassandra --auto-discover \
@@ -157,7 +166,7 @@ export function Hero() {
               {"\n"}    --ebpf --ebpf-node --ebpf-enforce
               {"\n"}
               {"\n"}<span className="mute">[kernel ]</span> <span className="ok">ready</span>   65 probes attached   ring 8 MiB
-              {"\n"}<span className="mute">[watch  ]</span> node <span className="cyan">24 cores</span>, agents <span className="cyan">0</span>  — observing
+              {"\n"}<span className="mute">[watch  ]</span> node <span className="cyan">24 cores</span>, agents <span className="cyan">0</span>  · observing
               {"\n"}<span className="mute">[agent  ]</span> pid 138971 (claude) <span className="ok">guarded</span>
               {"\n"}<span className="mute">[agent  ]</span> pid 138972 (claude) <span className="ok">guarded</span>
               {"\n"}<span className="mute">[score  ]</span> pid 138972 opened /home/u/.ssh/id_rsa  <span className="warn">[credential]</span>

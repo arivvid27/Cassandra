@@ -44,7 +44,7 @@ export function Install() {
 
           <Reveal as="div" className="term">
             <div className="term-bar">
-              <span>install.sh &nbsp;<span className="dim">— bash</span></span>
+              <span>install.sh &nbsp;<span className="dim">· bash</span></span>
             </div>
             <pre className="term-body">
               <span className="mute"># 1. Download &amp; verify</span>
@@ -63,7 +63,7 @@ export function Install() {
               {"\n"}<span className="prompt">$</span> cassandra --auto-discover <span className="cyan">\</span>
               {"\n"}      --match-cmd <span className="cyan">{"'(claude|codex|aider)[^ ]*'"}</span> <span className="cyan">\</span>
               {"\n"}      --ebpf --ebpf-node
-              {"\n"}<span className="ok">cassandra 0.2.0 ready</span>  — 65 probes attached
+              {"\n"}<span className="ok">cassandra 0.2.0 ready</span>  · 65 probes attached
             </pre>
           </Reveal>
         </div>

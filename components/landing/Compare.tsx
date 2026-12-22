@@ -24,28 +24,28 @@ const ROWS: Row[] = [
   },
   {
     axis: "Scoring the behaviour",
-    tet: { kind: "no",  text: "Observability framework — scoring is your problem" },
-    cas: { kind: "yes", text: "Rule-based + learned + LLM auditor, built in" },
+    tet: { kind: "no",  text: "Observability framework. Scoring is your problem" },
+    cas: { kind: "yes", text: "Rule based + learned + LLM auditor, built in" },
   },
   {
     axis: "Synchronous hold",
-    tet: { kind: "no",  text: "Event-driven; no request/decision loop over a syscall" },
+    tet: { kind: "no",  text: "Event driven. No request or decision loop over a syscall" },
     cas: { kind: "mid", text: "--hold uses seccomp listener (prototype; needs standard kernel)" },
   },
   {
     axis: "Evidence vault",
-    tet: { kind: "no",  text: "Export to SIEM; no first-class incident object" },
+    tet: { kind: "no",  text: "Export to SIEM. No first class incident object" },
     cas: { kind: "yes", text: "Sealed, hashed incident records with full event tape" },
   },
   {
     axis: "Deployment footprint",
-    tet: { kind: "mid", text: "DaemonSet + operator; cluster-wide" },
+    tet: { kind: "mid", text: "DaemonSet + operator, cluster wide" },
     cas: { kind: "yes", text: "One static binary, 33 MB, root optional (CAP_BPF)" },
   },
   {
     axis: "Maturity",
     tet: { kind: "yes", text: "Production, used at scale by Cilium adopters" },
-    cas: { kind: "mid", text: "v0.2.0 — x86_64 verified, aarch64 unverified" },
+    cas: { kind: "mid", text: "v0.2.0. x86_64 verified, aarch64 unverified" },
   },
 ];
 
@@ -74,7 +74,7 @@ export function Compare() {
             CASSANDRA borrows the Tetragon&nbsp;/ Cilium eBPF approach and narrows
             the scope. Tetragon is a general kernel observability framework for
             clusters. CASSANDRA is a scoring and freezing loop built around a single
-            agent process. Different jobs — this is where each wins.
+            agent process. Different jobs. This is where each wins.
           </Reveal>
         </div>
 

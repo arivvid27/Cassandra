@@ -5,28 +5,28 @@ const STAGES = [
     n: "01",
     name: "Kernel probes",
     body:
-      "Tracepoints and fmod_ret hooks on exec, open, connect, ptrace, setuid, memfd, unshare, mount, bpf, module load and more. Paths resolved in-kernel with bpf_d_path — not from the string the agent passed.",
+      "Tracepoints and fmod_ret hooks on exec, open, connect, ptrace, setuid, memfd, unshare, mount, bpf, module load and more. Paths resolved in kernel with bpf_d_path, not from the string the agent passed.",
     tag: "eBPF · 65+ attach points",
   },
   {
     n: "02",
     name: "Ring buffer",
     body:
-      "Per-agent rate limiting and kernel-side coalescing. Under pressure, bulk reads are shed first. Exec, connect, privilege changes and deny-list hits are never shed.",
-    tag: "8 MiB · lock-free",
+      "Per agent rate limiting and kernel side coalescing. Under pressure, bulk reads are shed first. Exec, connect, privilege changes and deny list hits are never shed.",
+    tag: "8 MiB · lock free",
   },
   {
     n: "03",
     name: "Scorers",
     body:
-      "A rule-based layer tags syscall patterns (System 1). A small learned scorer weighs them. An LLM auditor adjudicates the grey area. Each scorer runs independently; losing one does not blind the others.",
+      "A rule based layer tags syscall patterns (System 1). A small learned scorer weighs them. An LLM auditor adjudicates the grey area. Each scorer runs independently; losing one does not blind the others.",
     tag: "System 1 + System 2",
   },
   {
     n: "04",
     name: "Verdict",
     body:
-      "Freeze with SIGSTOP, refuse the open at the kernel with --ebpf-enforce, or pre-screen the syscall with --hold and a seccomp listener. The incident is sealed and written to the vault with the full event tape.",
+      "Freeze with SIGSTOP, refuse the open at the kernel with --ebpf-enforce, or screen the syscall with --hold and a seccomp listener. The incident is sealed and written to the vault with the full event tape.",
     tag: "freeze · refuse · hold",
   },
 ];

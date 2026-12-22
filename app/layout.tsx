@@ -25,11 +25,11 @@ const plexSerif = IBM_Plex_Serif({
 export const metadata: Metadata = {
   title: "Project CASSANDRA",
   description:
-    "Kernel-level containment for rogue AI agents. An eBPF-rooted guard that watches, scores and freezes agents while they run.",
+    "Kernel level containment for rogue AI agents. An eBPF rooted guard that watches, scores and freezes agents while they run.",
   metadataBase: new URL("https://cassandra.fragmos.dev"),
   openGraph: {
     title: "Project CASSANDRA",
-    description: "Kernel-level containment for rogue AI agents.",
+    description: "Kernel level containment for rogue AI agents.",
     url: "https://cassandra.fragmos.dev",
     siteName: "CASSANDRA",
     type: "website",
