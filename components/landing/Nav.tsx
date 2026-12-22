@@ -4,12 +4,12 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 
 const SECTIONS = [
-  { id: "why",     label: "Why" },
-  { id: "problem", label: "Problem" },
-  { id: "how",     label: "Pipeline" },
-  { id: "compare", label: "vs Tetragon" },
-  { id: "stats",   label: "Numbers" },
-  { id: "install", label: "Install" },
+  { href: "/#why",     label: "Why" },
+  { href: "/#problem", label: "Problem" },
+  { href: "/#how",     label: "Pipeline" },
+  { href: "/#compare", label: "vs Tetragon" },
+  { href: "/#stats",   label: "Numbers" },
+  { href: "/docs",     label: "Docs" },
 ];
 
 export function Nav() {
@@ -35,8 +35,8 @@ export function Nav() {
 
         <ul className="hidden items-center gap-6 font-mono text-[12px] text-[color:var(--color-mute)] md:flex">
           {SECTIONS.map((s) => (
-            <li key={s.id}>
-              <a href={`#${s.id}`} className="lk">{s.label}</a>
+            <li key={s.href}>
+              <a href={s.href} className="lk">{s.label}</a>
             </li>
           ))}
         </ul>
