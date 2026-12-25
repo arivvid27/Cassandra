@@ -282,7 +282,15 @@ export default function DocsPage() {
                       </tr>
                       <tr>
                         <td><a className="lk text-[color:var(--color-ink)]" href={`${REPO_DOCS}/integrations.md`} target="_blank" rel="noreferrer">integrations.md</a></td>
-                        <td>Tetragon and Falco as sensors, swarm collusion graph, exporting lockdown policies.</td>
+                        <td>Tetragon and Falco as sensors, standalone and companion mode, swarm collusion graph, exporting lockdown policies.</td>
+                      </tr>
+                      <tr>
+                        <td><a className="lk text-[color:var(--color-ink)]" href={`${REPO_DOCS}/policies.md`} target="_blank" rel="noreferrer">policies.md</a></td>
+                        <td>Loading Tetragon TracingPolicy files: what is supported, what is refused, enforcement actions, network detail.</td>
+                      </tr>
+                      <tr>
+                        <td><a className="lk text-[color:var(--color-ink)]" href={`${REPO_DOCS}/tetragon-testing.md`} target="_blank" rel="noreferrer">tetragon-testing.md</a></td>
+                        <td>What was run against a real Tetragon, the numbers, and what was not tested.</td>
                       </tr>
                       <tr>
                         <td><a className="lk text-[color:var(--color-ink)]" href={`${REPO_DOCS}/licensing.md`} target="_blank" rel="noreferrer">licensing.md</a></td>
@@ -806,6 +814,71 @@ $ cassandra --pid 4242 --telemetry agent.log \\
                   </P>
                 </Sub>
 
+                <Sub title="Tetragon policies">
+                  <P>
+                    <IC>--policy PATH</IC> loads Tetragon
+                    <IC>TracingPolicy</IC> files, or every file in a
+                    directory. Kprobes, LSM hooks and syscalls work, with
+                    selectors on arguments, PIDs, binaries, namespaces and
+                    capabilities, and the actions <IC>Post</IC>,
+                    <IC>NoPost</IC>, <IC>Sigkill</IC>, <IC>Signal</IC>,
+                    <IC>Override</IC>, <IC>GetUrl</IC> and
+                    <IC>DNSLookup</IC>. Anything CASSANDRA cannot honour,
+                    such as tracepoints, uprobes or pod selectors, is refused
+                    with the field and the reason.
+                  </P>
+                  <P>
+                    Every hook of every policy is its own kernel sensor. A
+                    policy that fails to load does not affect the others, and
+                    <IC>--policy-reload SECONDS</IC> applies added, changed
+                    and removed files one at a time. Policies cover the
+                    guarded agents; <IC>--policy-nodewide</IC> widens them to
+                    the host. <IC>--policy-check PATH</IC> validates files
+                    without root.
+                  </P>
+                  <P>
+                    <IC>sock</IC> arguments show both addresses, the ports,
+                    the protocol and the bytes each TCP connection has sent
+                    and received. <IC>--ebpf-network</IC> loads a ready made
+                    policy for it. Events also carry the parent, the
+                    capabilities, the namespaces, the program and its
+                    ancestors, and the container id when there is one.
+                    Details are in <IC>docs/policies.md</IC>.
+                  </P>
+                </Sub>
+
+                <Sub title="Standalone and companion mode">
+                  <P>
+                    <IC>--mode</IC> sets how the built in helper relates to a
+                    Tetragon agent on the same host. In
+                    <IC>standalone</IC> CASSANDRA senses, enforces and loads
+                    policy files itself. In <IC>companion</IC> the helper
+                    keeps guarding, with deny lists, process families and
+                    freezing, while Tetragon&rsquo;s events are read
+                    alongside and tied to the same agents. Tetragon owns the
+                    policies there, so <IC>--policy</IC> is refused.
+                  </P>
+                  <P>
+                    The default, <IC>auto</IC>, picks companion when a
+                    running Tetragon can be read and standalone otherwise. A
+                    call Tetragon kills or overrides is treated like any
+                    other kernel refusal: the agent is frozen and audited.
+                  </P>
+                  <P>
+                    Both were run side by side against a real Tetragon built
+                    from its source, on one Linux 6.18 kernel. The same
+                    Override and Sigkill policies behaved the same alone and
+                    together, killing Tetragon mid run left the guard
+                    enforcing, and of the 84 policies in Tetragon&rsquo;s own
+                    examples, 34 load unchanged. A burst of about 250,000
+                    policy events a second overflows the ring buffer in
+                    either engine; CASSANDRA counts every lost event against
+                    the agent and freezes it by default. Full results and
+                    what was not tested are in{" "}
+                    <IC>docs/tetragon-testing.md</IC>.
+                  </P>
+                </Sub>
+
                 <Sub title="Overload: how the guard sheds load">
                   <P>
                     Under pressure, in kernel coalescing collapses repeated
@@ -826,7 +899,7 @@ $ cassandra --pid 4242 --telemetry agent.log \\
                     device nodes, chroot, raw sockets, keyring and credential
                     changes, and observes processes that are not guarded
                     agents. It is not a Tetragon replacement: there is no
-                    policy language and no Kubernetes identity. It is a tight
+                    Kubernetes identity. It is a tight
                     perimeter for the machine the guarded agents share with.
                   </P>
                 </Sub>
@@ -1500,7 +1573,10 @@ $ cassandra --export-policy /tmp/clean.jsonl \\
                     recorded and synthetic events, but not loaded into a live
                     cluster. The hard layer has been verified on kernel 6.18
                     WSL2 and bare metal x86_64; other kernel versions are
-                    expected to work but are not covered by the shipped CI.
+                    expected to work but are not covered by the shipped CI. Running beside
+                    Tetragon was tested on that one kernel only, not on
+                    Kubernetes, aarch64 or for long periods, and tracepoint
+                    and uprobe policies are not supported yet.
                   </P>
                 </Sub>
               </Section>

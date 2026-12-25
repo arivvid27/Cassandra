@@ -15,12 +15,17 @@ const ROWS: Row[] = [
   {
     axis: "Policy language",
     tet: { kind: "yes", text: "TracingPolicy CRDs, selectors, inline filters" },
-    cas: { kind: "no",  text: "No DSL. Regex match-cmd + heuristic rules + LLM judge" },
+    cas: { kind: "yes", text: "Reads Tetragon TracingPolicy files: 34 of the 84 policies in Tetragon's own examples load as they are. Tracepoints, uprobes, pod selectors and some argument types are refused, with a reason" },
   },
   {
     axis: "In-kernel enforcement",
     tet: { kind: "yes", text: "fmod_ret, signal-return, sigkill actions" },
-    cas: { kind: "yes", text: "fmod_ret on file, network and process hooks, SIGSTOP in the kernel, deny and allow lists, probes that outlive the guard" },
+    cas: { kind: "yes", text: "Sigkill, Signal and Override from policies, fmod_ret on file, network and process hooks, SIGSTOP in the kernel, deny and allow lists, probes that outlive the guard" },
+  },
+  {
+    axis: "Network detail",
+    tet: { kind: "yes", text: "Socket arguments, addresses, ports, bytes sent and received" },
+    cas: { kind: "yes", text: "The same socket arguments, with bytes per connection, and one flag to turn it on. Each policy is its own set of kernel sensors, and events carry the process, its ancestors and its container" },
   },
   {
     axis: "Scoring the behaviour",
@@ -41,6 +46,11 @@ const ROWS: Row[] = [
     axis: "Deployment footprint",
     tet: { kind: "mid", text: "DaemonSet + operator, cluster wide" },
     cas: { kind: "yes", text: "One static binary, 33 MB. The kernel helper runs as root, or with a few capabilities set up by the installer" },
+  },
+  {
+    axis: "Running together",
+    tet: { kind: "yes", text: "Runs alone, or next to other eBPF tools" },
+    cas: { kind: "yes", text: "Standalone with its own sensor, or companion beside a running Tetragon: the guard stays, Tetragon's events are read alongside it. Tested against a real Tetragon on one kernel, including with Tetragon killed mid run" },
   },
   {
     axis: "Maturity",
@@ -74,7 +84,7 @@ export function Compare() {
             CASSANDRA borrows the Tetragon&nbsp;/ Cilium eBPF approach and narrows
             the scope. Tetragon is a general kernel observability framework for
             clusters. CASSANDRA is a scoring and freezing loop built around a single
-            agent process. Different jobs. This is where each wins.
+            agent process. Different jobs, and they run side by side. This is where each wins.
           </Reveal>
         </div>
 
@@ -108,7 +118,7 @@ export function Compare() {
         </Reveal>
 
         <Reveal as="p" delay={120} className="copy mt-10 max-w-[76ch] !text-[14.5px]">
-          <strong>Tetragon is better</strong> at clusters, scale, policy expression, and
+          <strong>Tetragon is better</strong> at clusters, scale, Kubernetes identity, and
           anything a serious SRE team would run in production today.
           {" "}<strong>CASSANDRA is better</strong> when the subject is an agent, when
           the question is <em>should this process keep running?</em>. Known bad calls on
