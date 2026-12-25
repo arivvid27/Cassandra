@@ -27,7 +27,7 @@ export function Nav() {
       <nav className="mx-auto flex max-w-[1280px] items-center justify-between gap-6 px-5 py-4 sm:px-8">
         <Link href="/" className="flex items-baseline gap-3 font-mono text-[13px]" aria-label="CASSANDRA home">
           <span className="font-medium tracking-[0.18em] text-[color:var(--color-ink)]">
-            CASSANDRA
+            CASSANDRA 
           </span>
           <span className="text-[color:var(--color-mute-low)]">/</span>
           <span className="text-[color:var(--color-mute)]">v0.2.0</span>

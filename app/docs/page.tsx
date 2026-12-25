@@ -757,7 +757,11 @@ $ cassandra --pid 4242 --telemetry agent.log \\
                     With BTF, the helper also loads
                     <IC>cassandra-hard.bpf.c</IC>, which hooks the kernel&rsquo;s
                     own <IC>security_file_open</IC>,
-                    <IC>security_socket_connect</IC> and
+                    <IC>security_socket_connect</IC>,
+                    <IC>security_socket_sendmsg</IC>, the
+                    <IC>security_path_*</IC> calls for delete, rename, link,
+                    truncate and permission changes,
+                    <IC>security_task_kill</IC> and
                     <IC>commit_creds</IC>. These run after the kernel has
                     resolved its arguments, so the paths they report are the
                     real resolved ones. Symlinks, relative paths and io_uring
@@ -770,6 +774,35 @@ $ cassandra --pid 4242 --telemetry agent.log \\
                     <IC>SIGSTOP</IC>s the process in the kernel before the
                     call returns. CASSANDRA then freezes the tree and audits
                     it as usual.
+                  </P>
+                </Sub>
+
+                <Sub title="Network rules, process families and persistence">
+                  <P>
+                    <IC>--ebpf-deny-net CIDR</IC> refuses connecting or
+                    sending to an address range. <IC>--ebpf-allow-net CIDR</IC>
+                    flips the default, so only the listed ranges are
+                    reachable, with loopback excepted. Include your DNS
+                    resolver or name lookups fail too. The address is read
+                    from the kernel&rsquo;s own copy, so changing it in user
+                    memory after the check does nothing.
+                  </P>
+                  <P>
+                    The kernel tracks the agent&rsquo;s whole process family.
+                    A child that calls <IC>setsid</IC>, double forks or gets
+                    re-parented is still a member, and freeze, resume and
+                    terminate reach it. Children that already exist when the
+                    guard attaches are found by scanning <IC>/proc</IC>.
+                    The helper also refuses signals and ptrace aimed at itself
+                    and at the supervisor.
+                  </P>
+                  <P>
+                    <IC>--ebpf-persist</IC> pins the probes under
+                    <IC>/sys/fs/bpf/cassandra</IC>, so the kernel keeps
+                    enforcing if CASSANDRA stops or dies. Remove them with
+                    <IC>cassandra --ebpf-release</IC>. Renaming a parent
+                    directory of a protected path, raw sockets and SCTP are
+                    not covered.
                   </P>
                 </Sub>
 

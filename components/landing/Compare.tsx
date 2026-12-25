@@ -20,7 +20,7 @@ const ROWS: Row[] = [
   {
     axis: "In-kernel enforcement",
     tet: { kind: "yes", text: "fmod_ret, signal-return, sigkill actions" },
-    cas: { kind: "yes", text: "fmod_ret + bpf_send_signal(SIGSTOP) + LPM deny list" },
+    cas: { kind: "yes", text: "fmod_ret on file, network and process hooks, SIGSTOP in the kernel, deny and allow lists, probes that outlive the guard" },
   },
   {
     axis: "Scoring the behaviour",
@@ -40,7 +40,7 @@ const ROWS: Row[] = [
   {
     axis: "Deployment footprint",
     tet: { kind: "mid", text: "DaemonSet + operator, cluster wide" },
-    cas: { kind: "yes", text: "One static binary, 33 MB, root optional (CAP_BPF)" },
+    cas: { kind: "yes", text: "One static binary, 33 MB. The kernel helper runs as root, or with a few capabilities set up by the installer" },
   },
   {
     axis: "Maturity",
@@ -111,8 +111,9 @@ export function Compare() {
           <strong>Tetragon is better</strong> at clusters, scale, policy expression, and
           anything a serious SRE team would run in production today.
           {" "}<strong>CASSANDRA is better</strong> when the subject is an agent, when
-          the question is <em>should this process keep running?</em>, and when you want
-          the answer before the next syscall.
+          the question is <em>should this process keep running?</em>. Known bad calls on
+          your deny lists are refused in the kernel before they run, and so is everything under
+          {" "}<code>--hold</code>. Everything else is scored right after it starts, then frozen.
         </Reveal>
       </div>
     </section>
